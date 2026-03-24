@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct Rune_KeeperApp: App {
+struct RuneKeeperApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
