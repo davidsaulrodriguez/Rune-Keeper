@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		637190502F7295A90014422F /* VaultModels in Frameworks */ = {isa = PBXBuildFile; productRef = 6371904F2F7295A90014422F /* VaultModels */; };
+		637190562F72D21C0014422F /* VaultCrypto in Frameworks */ = {isa = PBXBuildFile; productRef = 637190552F72D21C0014422F /* VaultCrypto */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +32,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				637190562F72D21C0014422F /* VaultCrypto in Frameworks */,
 				637190502F7295A90014422F /* VaultModels in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -87,6 +89,7 @@
 			name = "Rune Keeper";
 			packageProductDependencies = (
 				6371904F2F7295A90014422F /* VaultModels */,
+				637190552F72D21C0014422F /* VaultCrypto */,
 			);
 			productName = "Rune Keeper";
 			productReference = 634D2AA92F705D1C00486CA0 /* Rune Keeper.app */;
@@ -382,6 +385,10 @@
 		6371904F2F7295A90014422F /* VaultModels */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = VaultModels;
+		};
+		637190552F72D21C0014422F /* VaultCrypto */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VaultCrypto;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
