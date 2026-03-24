@@ -8,9 +8,12 @@
 import SwiftUI
 import VaultModels
 import VaultCrypto
+import VaultSecurity
 
 struct ContentView: View {
     let crypto = CryptoService()
+    let keychain = KeychainService()
+    @StateObject var auth = BiometricAuthService()
     @State private var username: String = ""
     @State private var password: String = ""
     
@@ -18,6 +21,42 @@ struct ContentView: View {
         VStack(spacing: 16) {
             Text("Rune Keeper")
                 .font(.largeTitle)
+            
+            Divider()
+            
+            Button("Test biometrics") {
+                Task {
+                    do {
+                        try await auth.authenticate()
+                        print("Auth OK: ", auth.isAuthenticated)
+                    } catch {
+                        print("Auth Failed: ", error)
+                    }
+                }
+            }
+            
+            Button("Test keychain + crypto") {
+                Task {
+                    do {
+                        let key = crypto.generateSymmetricKey()
+                        let keyData = crypto.keyToData(key)
+                        try await keychain.storeVaultKey(keyData)
+                        
+                        let loadedData = try await keychain.retrieveVaultKey()
+                        let loadedKey = try crypto.keyFromData(loadedData)
+                        
+                        let payload = PasswordPayload(
+                            username: username,
+                            password: password
+                        )
+                        let encrypted = try crypto.encrypt(payload, using: loadedKey)
+                        let decrypted = try crypto.decrypt(encrypted, as: PasswordPayload.self, using: loadedKey)
+                        print("Decrypted username:", decrypted.username)
+                    } catch {
+                        print("Error:", error)
+                    }
+                }
+            }
             
             Divider()
             
